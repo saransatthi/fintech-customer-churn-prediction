@@ -6,14 +6,10 @@ from sklearn.metrics import confusion_matrix
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
 # MySQL Database Connection
-conn = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password=st.secrets["mysql"]["password"],
-    database="fintech_churn_db"
-)
+# Load data from CSV
+df = pd.read_csv("fintech_customer_risk_report.csv")
 
-st.success("MySQL Database Connected Successfully!")
+
 
 # Page configuration
 st.set_page_config(
@@ -21,13 +17,8 @@ st.set_page_config(
     page_icon="📊",
     layout="wide"
 )
+st.success("Customer data loaded successfully!")
 
-# Load customer risk report
-df = pd.read_sql("SELECT * FROM customer_risk_report", conn)
-
-if st.button("Refresh Data"):
-    df = pd.read_sql("SELECT * FROM customer_risk_report", conn)
-    st.success("Data Refreshed Successfully!")
 
 # Dashboard title
 st.title("FinTech Customer Churn Prediction")
